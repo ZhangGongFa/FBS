@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard trực quan hóa chi phí FBS tháng 05/2026">
+  <title>Dashboard FBS tháng 05/2026</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <strong>FBS Analytics</strong>
+          <span>Tháng 05/2026</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Điều hướng dashboard">
+        <a class="nav-link active" href="#overview"><span>01</span>Tổng quan</a>
+        <a class="nav-link" href="#cost-analysis"><span>02</span>Phân tích chi phí</a>
+        <a class="nav-link" href="#orders"><span>03</span>Chi tiết đơn hàng</a>
+        <a class="nav-link" href="#assumptions"><span>04</span>Tham số & giả định</a>
+        <a class="nav-link" href="#sources"><span>05</span>Nguồn dữ liệu</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="eyebrow">Phạm vi dữ liệu</span>
+        <strong>01/05 – 31/05/2026</strong>
+        <p>Chỉ lấy đơn có “Shopee xử lý” = Yes.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Dữ liệu đã nhúng, chạy offline</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuButton" aria-label="Mở menu">☰</button>
+        <div>
+          <span class="eyebrow">Báo cáo vận hành & chi phí</span>
+          <h1>Dashboard FBS tháng 05/2026</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="button ghost" id="themeToggle" type="button" aria-label="Đổi giao diện">◐ Giao diện</button>
+          <button class="button primary" id="exportSummary" type="button">Xuất tóm tắt CSV</button>
+        </div>
+      </header>
+
+      <section class="hero-panel" id="overview">
+        <div class="hero-copy">
+          <span class="pill">FULFILLMENT BY SHOPEE</span>
+          <h2>FBS tạo lợi ích ròng giả định <span id="heroBenefit">—</span></h2>
+          <p>Sau khi trừ phí đóng hộp FBS, cộng hoàn phí hạ tầng và khoản tránh thiệt hại từ đơn hủy/trả hoàn theo giả định.</p>
+          <div class="hero-meta">
+            <span><b id="heroOrders">—</b> đơn FBS</span>
+            <span><b id="heroUnits">—</b> sản phẩm</span>
+            <span><b id="heroCompletion">—</b> hoàn thành</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="benefit-ring" id="benefitRing">
+            <div>
+              <span>Lợi ích / đơn</span>
+              <strong id="benefitPerOrder">—</strong>
+              <small>trung bình</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Các chỉ số chính">
+        <article class="kpi-card">
+          <div class="kpi-icon blue">ĐH</div>
+          <div><span>Tổng đơn FBS</span><strong id="kpiTotalOrders">—</strong><small id="kpiStatusBreakdown">—</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon violet">FBS</div>
+          <div><span>Phí FBS trước quyền lợi</span><strong id="kpiGrossFbs">—</strong><small>Phí đóng hộp gross</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon green">HT</div>
+          <div><span>Hoàn phí hạ tầng</span><strong id="kpiInfraRefund">—</strong><small>3.000đ × đơn hoàn thành</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon orange">NET</div>
+          <div><span>Chi phí FBS ròng</span><strong id="kpiNetFbs">—</strong><small>Sau hoàn phí hạ tầng</small></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-icon slate">SHOP</div>
+          <div><span>Chi phí tự đóng</span><strong id="kpiSelfPack">—</strong><small>Chưa tính rủi ro hoàn/hủy</small></div>
+        </article>
+        <article class="kpi-card emphasis">
+          <div class="kpi-icon emerald">+</div>
+          <div><span>Tổng lợi ích ròng FBS</span><strong id="kpiNetBenefit">—</strong><small>So với kịch bản tự đóng</small></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid two-columns" id="cost-analysis">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">So sánh kịch bản</span>
+              <h3>Tổng chi phí theo phương án</h3>
+            </div>
+            <span class="badge neutral">VND</span>
+          </div>
+          <div id="costBars" class="cost-bars" aria-label="Biểu đồ so sánh chi phí"></div>
+          <div class="insight-box" id="costInsight"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Trạng thái đơn</span>
+              <h3>Cơ cấu 544 đơn FBS</h3>
+            </div>
+            <span class="badge success" id="completionBadge">—</span>
+          </div>
+          <div class="donut-layout">
+            <div class="donut" id="statusDonut">
+              <div><strong id="donutTotal">—</strong><span>Tổng đơn</span></div>
+            </div>
+            <div class="legend-list" id="statusLegend"></div>
+          </div>
+          <div class="metric-strip">
+            <div><span>Đơn trả/hoàn</span><strong id="returnedOrders">—</strong></div>
+            <div><span>Khoản tránh thiệt hại</span><strong id="avoidedLoss">—</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel full-width">
+        <div class="panel-header responsive">
+          <div>
+            <span class="eyebrow">Diễn biến theo ngày</span>
+            <h3>Đơn hàng và lợi ích ròng FBS</h3>
+          </div>
+          <div class="chart-toggle" role="group" aria-label="Chọn chỉ số biểu đồ">
+            <button class="active" data-metric="benefit">Lợi ích</button>
+            <button data-metric="orders">Số đơn</button>
+            <button data-metric="netFbs">FBS ròng</button>
+          </div>
+        </div>
+        <div id="dailyChart" class="svg-chart"></div>
+        <div class="chart-footnote">Di chuột lên điểm dữ liệu để xem giá trị từng ngày.</div>
+      </section>
+
+      <section class="dashboard-grid two-columns">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Theo nhóm đóng gói</span>
+              <h3>Hiệu quả theo Size S / L / Mixed</h3>
+            </div>
+          </div>
+          <div id="groupCards" class="group-cards"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Sản lượng hoàn thành</span>
+              <h3>Sản phẩm bán nhiều nhất qua FBS</h3>
+            </div>
+            <span class="badge neutral">Top 8</span>
+          </div>
+          <div id="productBars" class="horizontal-bars"></div>
+        </article>
+      </section>
+
+      <section class="panel full-width" id="orders">
+        <div class="panel-header responsive">
+          <div>
+            <span class="eyebrow">Dữ liệu cấp mã đơn</span>
+            <h3>Chi tiết đơn hàng FBS</h3>
+          </div>
+          <div class="table-actions">
+            <span class="result-count" id="resultCount">—</span>
+            <button class="button ghost small" id="exportFiltered" type="button">Xuất dữ liệu đang lọc</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label class="search-field">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Tìm mã đơn, tên sản phẩm, SKU…">
+          </label>
+          <select id="statusFilter" aria-label="Lọc theo trạng thái">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+            <option value="returned">Có trả/hoàn</option>
+          </select>
+          <select id="groupFilter" aria-label="Lọc theo nhóm">
+            <option value="all">Tất cả nhóm</option>
+            <option value="Size S">Size S</option>
+            <option value="Size L">Size L</option>
+            <option value="Mixed S+L">Mixed S+L</option>
+          </select>
+          <input id="dateFrom" type="date" value="2026-05-01" aria-label="Từ ngày">
+          <input id="dateTo" type="date" value="2026-05-31" aria-label="Đến ngày">
+          <button class="button ghost small" id="resetFilters" type="button">Đặt lại</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="dateTime">Ngày <span>↕</span></th>
+                <th data-sort="orderId">Mã đơn <span>↕</span></th>
+                <th data-sort="status">Trạng thái <span>↕</span></th>
+                <th data-sort="group">Nhóm <span>↕</span></th>
+                <th data-sort="totalQty" class="align-right">Số SP <span>↕</span></th>
+                <th data-sort="grossFbs" class="align-right">FBS gross <span>↕</span></th>
+                <th data-sort="netFbs" class="align-right">FBS ròng <span>↕</span></th>
+                <th data-sort="selfScenario" class="align-right">Tự đóng + rủi ro <span>↕</span></th>
+                <th data-sort="benefit" class="align-right">Lợi ích FBS <span>↕</span></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button class="icon-button" id="prevPage" aria-label="Trang trước">←</button>
+          <span id="pageInfo">—</span>
+          <button class="icon-button" id="nextPage" aria-label="Trang sau">→</button>
+          <select id="pageSize" aria-label="Số dòng mỗi trang">
+            <option value="15">15 dòng</option>
+            <option value="25" selected>25 dòng</option>
+            <option value="50">50 dòng</option>
+            <option value="100">100 dòng</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel full-width" id="assumptions">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Logic tính toán</span>
+            <h3>Tham số, biểu phí và giả định</h3>
+          </div>
+          <span class="badge warning">PiShip = 0đ</span>
+        </div>
+        <div class="assumption-layout">
+          <div>
+            <h4>Tham số sử dụng</h4>
+            <div id="parameterGrid" class="parameter-grid"></div>
+          </div>
+          <div>
+            <h4>Quy tắc xử lý</h4>
+            <ol id="rulesList" class="rules-list"></ol>
+          </div>
+        </div>
+
+        <div class="fee-table-block">
+          <div>
+            <h4>Biểu phí FBS gốc</h4>
+            <p>Website sử dụng cột <b>Đóng Hộp</b> cho Size S và L theo lựa chọn của shop.</p>
+          </div>
+          <div class="table-wrap compact">
+            <table class="data-table">
+              <thead>
+                <tr><th>Size</th><th class="align-right">Túi - SP đầu</th><th class="align-right">Túi - SP tiếp</th><th class="align-right">Hộp - SP đầu</th><th class="align-right">Hộp - SP tiếp</th></tr>
+              </thead>
+              <tbody id="feeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel full-width" id="sources">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Khả năng truy xuất</span>
+            <h3>Nguồn dữ liệu sử dụng</h3>
+          </div>
+        </div>
+        <div id="sourceCards" class="source-cards"></div>
+        <div class="source-note">
+          <strong>Lưu ý:</strong> dữ liệu đã được trích xuất vào <code>data/data.js</code> để website mở trực tiếp bằng trình duyệt mà không cần máy chủ. Ba file nguồn được đặt trong <code>data/source_files/</code>.
+        </div>
+      </section>
+
+      <footer>
+        Dashboard FBS tháng 05/2026 · Dữ liệu tĩnh, chạy hoàn toàn offline.
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Chi tiết mã đơn</span>
+          <h3 id="modalTitle">—</h3>
+        </div>
+        <button class="icon-button" id="closeModal" aria-label="Đóng">×</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="chartTooltip"></div>
+
+  <script src="data/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
