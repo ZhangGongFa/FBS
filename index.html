@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dashboard trực quan hóa chi phí FBS tháng 05/2026">
-  <title>Dashboard FBS tháng 05/2026</title>
+  <title>Dashboard FBS tháng 05/2026 - Cập nhật</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -43,7 +43,7 @@
         <button class="icon-button mobile-only" id="menuButton" aria-label="Mở menu">☰</button>
         <div>
           <span class="eyebrow">Báo cáo vận hành & chi phí</span>
-          <h1>Dashboard FBS tháng 05/2026</h1>
+          <h1>Dashboard FBS tháng 05/2026 - Cập nhật</h1>
         </div>
         <div class="topbar-actions">
           <button class="button ghost" id="themeToggle" type="button" aria-label="Đổi giao diện">◐ Giao diện</button>
@@ -55,7 +55,7 @@
         <div class="hero-copy">
           <span class="pill">FULFILLMENT BY SHOPEE</span>
           <h2>FBS tạo lợi ích ròng giả định <span id="heroBenefit">—</span></h2>
-          <p>Sau khi trừ phí đóng hộp FBS, cộng hoàn phí hạ tầng và khoản tránh thiệt hại từ đơn hủy/trả hoàn theo giả định.</p>
+          <p>Sau khi trừ phí đóng hộp FBS, cộng hoàn phí hạ tầng và chỉ tính khoản tránh thiệt hại cho hủy giao hàng thất bại hoặc đơn trả/hoàn.</p>
           <div class="hero-meta">
             <span><b id="heroOrders">—</b> đơn FBS</span>
             <span><b id="heroUnits">—</b> sản phẩm</span>
@@ -92,7 +92,7 @@
         </article>
         <article class="kpi-card">
           <div class="kpi-icon slate">SHOP</div>
-          <div><span>Chi phí tự đóng</span><strong id="kpiSelfPack">—</strong><small>Chưa tính rủi ro hoàn/hủy</small></div>
+          <div><span>Chi phí tự đóng</span><strong id="kpiSelfPack">—</strong><small>Chưa tính thiệt hại đủ điều kiện</small></div>
         </article>
         <article class="kpi-card emphasis">
           <div class="kpi-icon emerald">+</div>
@@ -128,7 +128,9 @@
             <div class="legend-list" id="statusLegend"></div>
           </div>
           <div class="metric-strip">
+            <div><span>Hủy giao thất bại</span><strong id="failedDeliveryOrders">—</strong></div>
             <div><span>Đơn trả/hoàn</span><strong id="returnedOrders">—</strong></div>
+            <div><span>Đơn chịu phí 18.900đ</span><strong id="qualifyingLossOrders">—</strong></div>
             <div><span>Khoản tránh thiệt hại</span><strong id="avoidedLoss">—</strong></div>
           </div>
         </article>
@@ -195,6 +197,7 @@
             <option value="completed">Hoàn thành</option>
             <option value="cancelled">Đã hủy</option>
             <option value="returned">Có trả/hoàn</option>
+            <option value="lossEligible">Chịu phí 18.900đ</option>
           </select>
           <select id="groupFilter" aria-label="Lọc theo nhóm">
             <option value="all">Tất cả nhóm</option>
@@ -218,7 +221,7 @@
                 <th data-sort="totalQty" class="align-right">Số SP <span>↕</span></th>
                 <th data-sort="grossFbs" class="align-right">FBS gross <span>↕</span></th>
                 <th data-sort="netFbs" class="align-right">FBS ròng <span>↕</span></th>
-                <th data-sort="selfScenario" class="align-right">Tự đóng + rủi ro <span>↕</span></th>
+                <th data-sort="selfScenario" class="align-right">Tự đóng + thiệt hại <span>↕</span></th>
                 <th data-sort="benefit" class="align-right">Lợi ích FBS <span>↕</span></th>
                 <th></th>
               </tr>
@@ -289,7 +292,7 @@
       </section>
 
       <footer>
-        Dashboard FBS tháng 05/2026 · Dữ liệu tĩnh, chạy hoàn toàn offline.
+        Dashboard FBS tháng 05/2026 - Cập nhật · Dữ liệu tĩnh, chạy hoàn toàn offline.
       </footer>
     </main>
   </div>
