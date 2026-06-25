@@ -1,34 +1,66 @@
-WEBSITE DASHBOARD FBS THÁNG 05/2026 - BẢN CẬP NHẬT
-===================================================
+WEBSITE DASHBOARD ĐƠN HÀNG SHOPEE THÁNG 05/2026 - BẢN HAI TAB
+================================================================
 
-Cách mở:
+CÁCH MỞ
 1. Giải nén toàn bộ folder.
-2. Mở file index.html bằng Google Chrome, Microsoft Edge hoặc Firefox.
-3. Website chạy offline, không cần cài đặt và không cần Internet.
+2. Mở file MO_DASHBOARD.bat trên Windows, hoặc mở trực tiếp index.html.
+3. Website chạy offline, không cần Internet và không cần cài thêm thư viện.
 
-Điều chỉnh quan trọng:
-- Có 55 đơn hủy, nhưng chỉ 3 đơn hủy do giao hàng thất bại chịu mức 18.900đ.
-- Có 7 đơn trả/hoàn chịu mức 18.900đ.
-- Tổng cộng 10 đơn đủ điều kiện, khoản tránh thiệt hại là 189.000đ.
-- Tổng lợi ích ròng FBS sau điều chỉnh là 706.280đ.
+TAB 1 - PHÂN TÍCH CHI PHÍ FBS
+- Giữ nguyên dashboard FBS đã cập nhật.
+- 544 đơn FBS, phân tích phí đóng hộp, hoàn phí hạ tầng và lợi ích ròng.
+- Chỉ tính thiệt hại 18.900đ cho hủy giao hàng thất bại hoặc đơn trả/hoàn.
+- Có bảng chi tiết đơn, bộ lọc, xuất CSV, tham số và biểu phí nguồn.
 
-Cấu trúc:
+TAB 2 - TỔNG THỂ TẤT CẢ ĐƠN HÀNG
+- Tổng hợp 732 đơn tháng 05/2026: 544 đơn FBS và 188 đơn thường.
+- KPI tổng đơn, đơn hoàn thành, sản phẩm bán, giá trị đơn hoàn thành, AOV và phí sàn.
+- So sánh FBS với đơn thường về tỷ lệ hoàn thành, GMV, AOV, sản phẩm/đơn,
+  trả/hoàn, phí sàn và thời gian hoàn thành.
+- Biểu đồ xu hướng theo ngày cho số đơn, giá trị đơn và số sản phẩm.
+- Top sản phẩm bán chạy theo số lượng hoặc giá trị, có tách FBS và đơn thường.
+- Cơ cấu sản phẩm mèo/chó, Keos/Keos+, top tỉnh thành và insight tự động.
+- Bảng toàn bộ mã đơn, bộ lọc theo loại xử lý, trạng thái, danh mục, ngày và từ khóa.
+- Xem chi tiết từng đơn và xuất dữ liệu đang lọc thành CSV.
+
+NGUYÊN TẮC DỮ LIỆU TAB TỔNG THỂ
+- Doanh thu/GMV lấy từ cột “Tổng giá trị đơn hàng (VND)” ở cấp mã đơn.
+- Đơn nhiều dòng sản phẩm chỉ tính giá trị đơn và phí sàn một lần.
+- GMV, sản lượng và phí sàn tổng hợp chỉ tính đơn hoàn thành.
+- Phí sàn = Phí cố định + Phí Dịch Vụ + Phí xử lý giao dịch.
+- Giá trị xếp hạng sản phẩm = Giá ưu đãi × Số lượng; có thể khác GMV sau voucher.
+
+CẤU TRÚC FOLDER
 - index.html: trang dashboard chính.
-- assets/styles.css: giao diện.
-- assets/app.js: logic biểu đồ, lọc, bảng và xuất CSV.
-- data/data.js: dữ liệu đã trích xuất từ các file Excel/ODS.
-- data/source_files/: ba file nguồn và báo cáo cập nhật.
+- assets/styles.css: giao diện chung.
+- assets/app.js: logic tab phân tích FBS.
+- assets/all_orders.js: logic tab tổng thể đơn hàng.
+- data/data.js: dữ liệu phân tích FBS.
+- data/all_orders_data.js: dữ liệu tổng thể 732 đơn.
+- data/source_files/: các file Excel/ODS nguồn và báo cáo cập nhật.
+- preview/: ảnh xem trước hai tab.
 
-Chức năng:
-- KPI tổng quan chi phí FBS.
-- So sánh FBS gross, FBS ròng, tự đóng và tự đóng + thiệt hại đủ điều kiện.
-- Biểu đồ theo ngày.
-- Phân tích theo Size S, Size L và Mixed S+L.
-- Lọc riêng các đơn chịu phí 18.900đ.
-- Xem lý do hủy và trạng thái trả/hoàn theo từng mã đơn.
-- Xuất tóm tắt hoặc dữ liệu đang lọc ra CSV.
-- Chuyển giao diện sáng/tối.
+SỐ LIỆU TỔNG QUAN TAB MỚI
+- Tổng đơn: 732
+- Đơn hoàn thành: 647
+- Đơn hủy: 85
+- FBS: 544 đơn
+- Đơn thường: 188 đơn
+- Sản phẩm trên đơn hoàn thành: 926
+- Giá trị đơn hoàn thành: 98.348.480đ
 
-Lưu ý:
-- PiShip được đặt bằng 0 theo yêu cầu.
-- Đơn trả/hoàn là tập con của đơn hoàn thành.
+
+CẬP NHẬT CÔNG THỨC TỶ LỆ PHÍ SÀN
+================================
+Tỷ lệ phí sàn không còn được tính trên số tiền thu được.
+
+Công thức áp dụng:
+Tỷ lệ phí sàn =
+(Phí cố định + Phí Dịch Vụ + Phí xử lý giao dịch)
+/
+[Tổng (Giá gốc × Số lượng) - Tổng số tiền được người bán trợ giá]
+
+Kết quả tháng 05/2026:
+- Toàn bộ đơn hoàn thành: 27,73%
+- Đơn FBS: 28,84%
+- Đơn thường: 26,88%

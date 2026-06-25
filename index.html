@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dashboard trực quan hóa chi phí FBS tháng 05/2026">
-  <title>Dashboard FBS tháng 05/2026 - Cập nhật</title>
+  <meta name="description" content="Dashboard hai tab: phân tích chi phí FBS và tổng thể đơn hàng Shopee tháng 05/2026">
+  <title>Dashboard đơn hàng Shopee tháng 05/2026</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -18,18 +18,25 @@
         </div>
       </div>
 
-      <nav class="side-nav" aria-label="Điều hướng dashboard">
+      <nav class="side-nav" id="fbsSideNav" aria-label="Điều hướng phân tích FBS">
         <a class="nav-link active" href="#overview"><span>01</span>Tổng quan</a>
         <a class="nav-link" href="#cost-analysis"><span>02</span>Phân tích chi phí</a>
         <a class="nav-link" href="#orders"><span>03</span>Chi tiết đơn hàng</a>
         <a class="nav-link" href="#assumptions"><span>04</span>Tham số & giả định</a>
         <a class="nav-link" href="#sources"><span>05</span>Nguồn dữ liệu</a>
       </nav>
+      <nav class="side-nav hidden" id="allSideNav" aria-label="Điều hướng tổng thể đơn hàng">
+        <a class="nav-link active" href="#all-overview"><span>01</span>Tổng quan toàn shop</a>
+        <a class="nav-link" href="#all-compare"><span>02</span>FBS và đơn thường</a>
+        <a class="nav-link" href="#all-products"><span>03</span>Sản phẩm bán chạy</a>
+        <a class="nav-link" href="#all-geography"><span>04</span>Thị trường & insight</a>
+        <a class="nav-link" href="#all-orders-table"><span>05</span>Tất cả đơn hàng</a>
+      </nav>
 
       <div class="sidebar-card">
         <span class="eyebrow">Phạm vi dữ liệu</span>
-        <strong>01/05 – 31/05/2026</strong>
-        <p>Chỉ lấy đơn có “Shopee xử lý” = Yes.</p>
+        <strong id="sidebarScopeText">01/05 – 31/05/2026</strong>
+        <p id="sidebarScopeDesc">Chỉ lấy đơn có “Shopee xử lý” = Yes.</p>
       </div>
 
       <div class="sidebar-footer">
@@ -42,15 +49,28 @@
       <header class="topbar">
         <button class="icon-button mobile-only" id="menuButton" aria-label="Mở menu">☰</button>
         <div>
-          <span class="eyebrow">Báo cáo vận hành & chi phí</span>
-          <h1>Dashboard FBS tháng 05/2026 - Cập nhật</h1>
+          <span class="eyebrow" id="topbarEyebrow">Báo cáo vận hành & chi phí</span>
+          <h1 id="topbarTitle">Dashboard FBS tháng 05/2026 - Cập nhật</h1>
         </div>
         <div class="topbar-actions">
           <button class="button ghost" id="themeToggle" type="button" aria-label="Đổi giao diện">◐ Giao diện</button>
-          <button class="button primary" id="exportSummary" type="button">Xuất tóm tắt CSV</button>
+          <button class="button primary" id="exportSummary" type="button">Xuất tóm tắt FBS</button>
+          <button class="button primary hidden" id="exportAllSummary" type="button">Xuất tổng quan shop</button>
         </div>
       </header>
 
+      <div class="workspace-tabs" role="tablist" aria-label="Chọn không gian phân tích">
+        <button class="workspace-tab active" id="tabFbs" data-view="fbs" role="tab" aria-selected="true">
+          <span class="tab-icon">FBS</span>
+          <span><strong>Phân tích chi phí FBS</strong><small>544 đơn Shopee xử lý</small></span>
+        </button>
+        <button class="workspace-tab" id="tabAllOrders" data-view="all" role="tab" aria-selected="false">
+          <span class="tab-icon all">ALL</span>
+          <span><strong>Tổng thể tất cả đơn hàng</strong><small>732 đơn · FBS và đơn thường</small></span>
+        </button>
+      </div>
+
+      <div class="dashboard-view active" id="fbsView" role="tabpanel" aria-labelledby="tabFbs">
       <section class="hero-panel" id="overview">
         <div class="hero-copy">
           <span class="pill">FULFILLMENT BY SHOPEE</span>
@@ -294,6 +314,221 @@
       <footer>
         Dashboard FBS tháng 05/2026 - Cập nhật · Dữ liệu tĩnh, chạy hoàn toàn offline.
       </footer>
+      </div>
+
+      <div class="dashboard-view" id="allOrdersView" role="tabpanel" aria-labelledby="tabAllOrders" hidden>
+        <section class="hero-panel all-orders-hero" id="all-overview">
+          <div class="hero-copy">
+            <span class="pill">TOÀN BỘ ĐƠN HÀNG SHOPEE</span>
+            <h2>Giá trị đơn hoàn thành đạt <span id="allHeroGmv">—</span></h2>
+            <p>Tổng hợp toàn bộ đơn FBS và đơn thường trong tháng 5, phân tích sản lượng, sản phẩm bán chạy, hiệu quả vận hành và cơ cấu thị trường.</p>
+            <div class="hero-meta">
+              <span><b id="allHeroOrders">—</b> tổng đơn</span>
+              <span><b id="allHeroUnits">—</b> sản phẩm hoàn thành</span>
+              <span><b id="allHeroCompletion">—</b> tỷ lệ hoàn thành</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="benefit-ring all-orders-ring" id="allCompletionRing">
+              <div>
+                <span>Giá trị TB / đơn</span>
+                <strong id="allHeroAov">—</strong>
+                <small>đơn hoàn thành</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Chỉ số toàn bộ đơn hàng">
+          <article class="kpi-card">
+            <div class="kpi-icon blue">ĐH</div>
+            <div><span>Tổng đơn tháng 5</span><strong id="allKpiOrders">—</strong><small id="allKpiOrderMix">—</small></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon green">OK</div>
+            <div><span>Đơn hoàn thành</span><strong id="allKpiCompleted">—</strong><small id="allKpiCompletionRate">—</small></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon violet">SP</div>
+            <div><span>Sản phẩm đã bán</span><strong id="allKpiUnits">—</strong><small>Trên đơn hoàn thành</small></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon orange">GMV</div>
+            <div><span>Giá trị đơn hoàn thành</span><strong id="allKpiGmv">—</strong><small>Không gồm đơn hủy</small></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-icon slate">AOV</div>
+            <div><span>Giá trị trung bình đơn</span><strong id="allKpiAov">—</strong><small>GMV / đơn hoàn thành</small></div>
+          </article>
+          <article class="kpi-card emphasis">
+            <div class="kpi-icon emerald">PHÍ</div>
+            <div><span>Tổng phí sàn ghi nhận</span><strong id="allKpiFees">—</strong><small id="allKpiFeeRate">—</small></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid two-columns" id="all-compare">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">So sánh kênh xử lý</span>
+                <h3>FBS và đơn hàng thường</h3>
+              </div>
+              <span class="badge neutral">Cấp mã đơn</span>
+            </div>
+            <div id="channelCards" class="channel-cards"></div>
+            <div class="source-note fee-formula-note"><b>Công thức tỷ lệ phí sàn:</b> Tổng phí sàn ÷ [Tổng (Giá gốc × Số lượng) − Tổng khuyến mãi người bán]. Không sử dụng số tiền thực thu làm mẫu số.</div>
+            <div class="table-wrap compact comparison-wrap">
+              <table class="data-table comparison-table">
+                <thead><tr><th>Chỉ số</th><th class="align-right">FBS</th><th class="align-right">Đơn thường</th><th class="align-right">Chênh lệch</th></tr></thead>
+                <tbody id="channelComparisonBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Cơ cấu vận hành</span>
+                <h3>Tỷ trọng đơn và trạng thái</h3>
+              </div>
+              <span class="badge success" id="allCompletionBadge">—</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut all-donut" id="fulfillmentDonut">
+                <div><strong id="allDonutTotal">—</strong><span>Tổng đơn</span></div>
+              </div>
+              <div class="legend-list" id="fulfillmentLegend"></div>
+            </div>
+            <div class="metric-strip">
+              <div><span>Đơn hủy</span><strong id="allCancelledOrders">—</strong></div>
+              <div><span>Đơn trả/hoàn</span><strong id="allReturnedOrders">—</strong></div>
+              <div><span>SP trung bình / đơn</span><strong id="allUnitsPerOrder">—</strong></div>
+              <div><span>Thời gian hoàn thành TB</span><strong id="allDeliveryDays">—</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel full-width">
+          <div class="panel-header responsive">
+            <div>
+              <span class="eyebrow">Xu hướng tháng 5</span>
+              <h3>FBS và đơn thường theo từng ngày</h3>
+            </div>
+            <div class="chart-toggle all-chart-toggle" role="group" aria-label="Chọn chỉ số biểu đồ toàn shop">
+              <button class="active" data-all-metric="orders">Số đơn</button>
+              <button data-all-metric="gmv">Giá trị đơn</button>
+              <button data-all-metric="units">Sản phẩm</button>
+            </div>
+          </div>
+          <div class="dual-chart-legend"><span><i class="legend-line fbs"></i>FBS</span><span><i class="legend-line regular"></i>Đơn thường</span></div>
+          <div id="allDailyChart" class="svg-chart dual-line-chart"></div>
+          <div class="chart-footnote">Biểu đồ sử dụng ngày đặt hàng; GMV và sản lượng chỉ tính đơn hoàn thành.</div>
+        </section>
+
+        <section class="dashboard-grid two-columns" id="all-products">
+          <article class="panel">
+            <div class="panel-header responsive">
+              <div>
+                <span class="eyebrow">Sản phẩm bán chạy</span>
+                <h3>Top sản phẩm toàn shop</h3>
+              </div>
+              <div class="chart-toggle product-toggle" role="group" aria-label="Chọn thước đo sản phẩm">
+                <button class="active" data-product-metric="units">Số lượng</button>
+                <button data-product-metric="revenue">Giá trị</button>
+              </div>
+            </div>
+            <div class="stacked-legend"><span><i class="swatch fbs"></i>FBS</span><span><i class="swatch regular"></i>Đơn thường</span></div>
+            <div id="allProductBars" class="stacked-product-bars"></div>
+            <div class="chart-footnote">Giá trị sản phẩm = giá ưu đãi × số lượng, dùng để xếp hạng sản phẩm; có thể khác GMV sau voucher.</div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Cơ cấu danh mục</span>
+                <h3>Nhóm sản phẩm và thương hiệu</h3>
+              </div>
+            </div>
+            <div class="mix-grid">
+              <div class="mix-block"><h4>Theo thú cưng</h4><div id="categoryMix"></div></div>
+              <div class="mix-block"><h4>Theo thương hiệu</h4><div id="brandMix"></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid two-columns" id="all-geography">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Phân bố thị trường</span>
+                <h3>Tỉnh/thành có nhiều đơn hoàn thành</h3>
+              </div>
+              <span class="badge neutral">Top 10</span>
+            </div>
+            <div id="provinceRanking" class="ranked-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Điểm đáng chú ý</span>
+                <h3>Insight tự động từ dữ liệu</h3>
+              </div>
+            </div>
+            <div id="allInsights" class="insight-grid"></div>
+            <div class="source-note" id="allMethodNote"></div>
+          </article>
+        </section>
+
+        <section class="panel full-width" id="all-orders-table">
+          <div class="panel-header responsive">
+            <div>
+              <span class="eyebrow">Toàn bộ 732 mã đơn</span>
+              <h3>Danh sách đơn hàng FBS và đơn thường</h3>
+            </div>
+            <div class="table-actions">
+              <span class="result-count" id="allResultCount">—</span>
+              <button class="button ghost small" id="exportAllFiltered" type="button">Xuất dữ liệu đang lọc</button>
+            </div>
+          </div>
+          <div class="filters all-order-filters">
+            <label class="search-field"><span>⌕</span><input id="allSearchInput" type="search" placeholder="Tìm mã đơn, sản phẩm, SKU, tỉnh thành…"></label>
+            <select id="allFulfillmentFilter" aria-label="Lọc loại xử lý"><option value="all">FBS và đơn thường</option><option value="FBS">FBS</option><option value="Đơn thường">Đơn thường</option></select>
+            <select id="allStatusFilter" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option><option value="completed">Hoàn thành</option><option value="cancelled">Đã hủy</option><option value="returned">Có trả/hoàn</option></select>
+            <select id="allCategoryFilter" aria-label="Lọc danh mục"><option value="all">Tất cả danh mục</option><option value="Mèo">Mèo</option><option value="Chó">Chó</option><option value="Hỗn hợp">Hỗn hợp</option></select>
+            <input id="allDateFrom" type="date" value="2026-05-01" aria-label="Từ ngày">
+            <input id="allDateTo" type="date" value="2026-05-31" aria-label="Đến ngày">
+            <button class="button ghost small" id="resetAllFilters" type="button">Đặt lại</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table all-orders-table">
+              <thead><tr>
+                <th data-all-sort="dateTime">Ngày <span>↕</span></th>
+                <th data-all-sort="orderId">Mã đơn <span>↕</span></th>
+                <th data-all-sort="fulfillment">Xử lý <span>↕</span></th>
+                <th data-all-sort="status">Trạng thái <span>↕</span></th>
+                <th data-all-sort="category">Danh mục <span>↕</span></th>
+                <th data-all-sort="quantity" class="align-right">Số SP <span>↕</span></th>
+                <th data-all-sort="orderValue" class="align-right">Giá trị đơn <span>↕</span></th>
+                <th data-all-sort="platformFees" class="align-right">Phí sàn <span>↕</span></th>
+                <th data-all-sort="province">Tỉnh/thành <span>↕</span></th>
+                <th></th>
+              </tr></thead>
+              <tbody id="allOrdersBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button class="icon-button" id="allPrevPage" aria-label="Trang trước">←</button>
+            <span id="allPageInfo">—</span>
+            <button class="icon-button" id="allNextPage" aria-label="Trang sau">→</button>
+            <select id="allPageSize" aria-label="Số dòng mỗi trang"><option value="15">15 dòng</option><option value="25" selected>25 dòng</option><option value="50">50 dòng</option><option value="100">100 dòng</option></select>
+          </div>
+        </section>
+
+        <footer>
+          Tổng thể đơn hàng Shopee tháng 05/2026 · Dữ liệu tĩnh, chạy hoàn toàn offline.
+        </footer>
+      </div>
     </main>
   </div>
 
@@ -313,6 +548,8 @@
   <div class="tooltip" id="chartTooltip"></div>
 
   <script src="data/data.js"></script>
+  <script src="data/all_orders_data.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/all_orders.js"></script>
 </body>
 </html>
